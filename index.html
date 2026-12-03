@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitकारी: 3D bathroom planner for sanitary shops</title>
+<meta name="description" content="Show your customer their new bathroom in 3D before they buy. Fitकारी is a Windows app for sanitary, tiles and bath fittings shops. Real products, real sizes, a customer PDF in one click. Works without internet.">
+<meta name="theme-color" content="#060B22">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
+<!-- DEPLOY STEP: replace og:url and og:image with the live absolute URL once the site is online -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fitkari: show the bathroom in 3D before they buy">
+<meta property="og:description" content="A Windows app for sanitary and tiles shops. Real products, real sizes, a customer PDF in one click.">
+<meta property="og:image" content="assets/img/og-image.png">
+<meta property="og:url" content="https://fitkari.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/img/plan-to-real.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="assets/img/plan-to-real-m.webp" media="(max-width: 860px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="env" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Fitkari home"><img src="assets/img/icon-96.webp" alt="" width="40" height="40"><span class="fk"><span class="f">Fit</span><span class="k">कारी</span></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="pill" href="brands.html">For brands</a>
+      <a class="btn mobile-only" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a>
+    </div>
+    <a class="btn nav-buy" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" role="img" aria-label="One bathroom shown half as a blueprint drawing and half fully built, split by a glowing coral line"></div>
+    <canvas id="drops" aria-hidden="true"></canvas>
+    <div class="hero-tags" aria-hidden="true"><span>← THE PLAN</span><span>THE REAL ROOM →</span></div>
+    <div class="hero-inner">
+      <p class="hindi fade">Customer ko bathroom dikhao, kharidne se pehle.</p>
+      <h1 aria-label="Show the bathroom before they buy."><span class="l" aria-hidden="true"><span>Show the</span></span><span class="l" aria-hidden="true"><span>bathroom</span></span><span class="l" aria-hidden="true"><span class="glow">before they buy.</span></span></h1>
+      <p class="lede fade d2">Type the room size, drop in real WCs, basins and showers, and your customer sees their new bathroom in 3D. Right at your counter. Then they take a neat PDF home.</p>
+      <div class="btn-row fade d3">
+        <a class="btn" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a>
+        <a class="btn btn-ghost" data-link="download" href="https://github.com/KovidhAggarwal/bathroom-planner-releases/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download the app</a>
+      </div>
+      <p class="note fade d3">Windows 10 and 11 · Works without internet · From <span data-v="yearlyPerMonth">₹833</span> a month</p>
+    </div>
+    <div class="chips" aria-hidden="true">
+      <span class="chip"><i></i>8' 0" × 6' 0"</span>
+      <span class="chip"><i></i>320+ real products</span>
+      <span class="chip"><i></i>Fits. 24 in free</span>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span><b>Measure</b><em></em><b class="outline">Place</b><em></em><b>Show in 3D</b><em></em><b class="glow">Close the sale</b><em></em></span>
+      <span><b>Measure</b><em></em><b class="outline">Place</b><em></em><b>Show in 3D</b><em></em><b class="glow">Close the sale</b><em></em></span>
+      <span><b>Measure</b><em></em><b class="outline">Place</b><em></em><b>Show in 3D</b><em></em><b class="glow">Close the sale</b><em></em></span>
+      <span><b>Measure</b><em></em><b class="outline">Place</b><em></em><b>Show in 3D</b><em></em><b class="glow">Close the sale</b><em></em></span>
+    </div>
+  </div>
+
+  <!-- PLAN TO REAL -->
+  <section class="s p2r">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="kicker">From plan to real</p>
+        <h2>They stop imagining.<br><span class="gold">They start choosing.</span></h2>
+      </div>
+      <figure class="p2r-frame rv" data-pv style="margin:0">
+        <img src="assets/img/hero-night.webp" alt="A luxury bathroom at night with a glowing rain shower and a freestanding bathtub" loading="lazy" width="1672" height="941">
+        <figcaption class="p2r-cap">
+          <h2>Help them picture this, before they spend a rupee.</h2>
+          <div class="p2r-tags"><span>Real products</span><span>Real sizes</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="mline" aria-hidden="true"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><line class="tick" x1="2" y1="16" x2="2" y2="40"/><path d="M2 28 H1198"/><line class="tick" x1="1198" y1="16" x2="1198" y2="40"/><text x="600" y="14" text-anchor="middle">HOW IT WORKS</text></svg></div>
+
+  <!-- THE ROOM THAT BUILDS ITSELF -->
+  <section class="build" id="how" aria-label="How Fitkari works, in four steps">
+    <div class="stage">
+      <div class="bands">
+        <div class="band snap" data-range="0,0.19">
+          <span class="step"><b>1</b>Type the size</span>
+          <h2 data-split>8 feet by 6 feet. Done.</h2>
+          <p class="lede after">Enter the room in feet and inches. Add the door, the window and the shower area. Keep scrolling and watch the walls go up.</p>
+        </div>
+        <div class="band rise" data-range="0.21,0.40">
+          <span class="step"><b>2</b>Walls go up</span>
+          <h2 data-split>Flat plan to 3D in one click.</h2>
+          <p class="lede after">The 2D plan and the 3D room sit side by side. Move something in one and the other follows.</p>
+        </div>
+        <div class="band drop" data-range="0.42,0.60">
+          <span class="step"><b>3</b>Place products</span>
+          <h2 data-split>Real WCs. Real basins. Real sizes.</h2>
+          <p class="lede after">Over 320 checked products, sized from the brands' own drawings. If it fits on screen, it fits on the wall.</p>
+        </div>
+        <div class="band grow" data-range="0.62,0.80">
+          <span class="step"><b>4</b>Check the fit</span>
+          <h2 data-split>Catch the mistake before the plumber does.</h2>
+          <p class="lede after">Not enough space in front of the WC? The door can't open? You see it now, not after the fitting.</p>
+        </div>
+        <div class="band rise" data-range="0.82,1">
+          <span class="step"><b>5</b>Send the PDF</span>
+          <h2 data-split>One click. One neat PDF. On WhatsApp.</h2>
+          <p class="lede after">Plan, two 3D views and every chosen product with photos. Your prices stay private.</p>
+          <div class="btn-row after2">
+            <a class="btn" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Start your subscription</span></a>
+            <a class="btn btn-ghost" href="#pricing">See prices</a>
+          </div>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg class="room" role="presentation"></svg>
+        <div class="size-chip"><span class="lbl">Room</span>8' 0" × 6' 0"<span class="caret"></span></div>
+        <div class="check-chip warn"><i>!</i><span>Checking space in front of the WC…</span></div>
+        <div class="pdf">
+          <div class="ph"><span class="fk"><span class="f">Fit</span><span class="k">कारी</span></span><span>page 1/2</span></div>
+          <div class="thumbs"><div></div><div></div><div></div></div>
+          <div class="rows"><i></i><i></i></div>
+          <span class="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Send on WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE REAL APP: actual screenshots -->
+  <section class="s realapp" id="app">
+    <div class="wrap">
+      <div class="s-head center">
+        <p class="kicker">The real app</p>
+        <h2>No mock-up. <span class="glow">This is Fitकारी.</span></h2>
+        <p class="lede">Plan on the left, 3D on the right, checks on the side. Everything a shop needs on one screen.</p>
+      </div>
+      <div class="ra-stage" data-pv>
+        <div class="ra-win">
+          <div class="ra-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fitकारी · Room plan</span></div>
+          <picture>
+            <source media="(max-width:700px)" srcset="assets/img/app/app-full-m.webp">
+            <img src="assets/img/app/app-full.webp" alt="The Fitkari app: room size on the left, the 2D plan and 3D room side by side, and layout checks on the right" width="1600" height="900" loading="lazy">
+          </picture>
+        </div>
+        <figure class="ra-float ra-checks">
+          <img src="assets/img/app/app-checks.webp" alt="Layout checks: all good. Everything fits, the door opens fully, free floor in front of the WC" width="470" height="340" loading="lazy">
+          <figcaption>Checks the layout as you work</figcaption>
+        </figure>
+        <figure class="ra-float ra-sink">
+          <img src="assets/img/app/app-sink.webp" alt="Sink builder: pick a stand, a basin and a tap from pictures" width="420" height="676" loading="lazy">
+          <figcaption>Sink builder</figcaption>
+        </figure>
+      </div>
+      <div class="ra-split">
+        <div class="ra-shot"><img src="assets/img/app/app-wcs.webp" alt="56 WCs shown side by side in 3D, each at its true size" width="1100" height="566" loading="lazy"></div>
+        <div class="ra-copy">
+          <p class="kicker">320 checked products</p>
+          <h3>56 WCs, side by side, at true size.</h3>
+          <p>Line up every WC, basin or shower in 3D and compare them by eye. Sizes come from the makers' own drawings, so the one that looks right also fits.</p>
+          <ul class="ra-stats"><li><b>56</b>WCs</li><li><b>53</b>Basins</li><li><b>76</b>Taps</li><li><b>51</b>Showers</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT GALLERY: slides sideways as you scroll -->
+  <section class="gallery" aria-label="Real products in the app">
+    <div class="g-stick">
+      <div class="g-head">
+        <div>
+          <p class="kicker">The catalogue, alive</p>
+          <h2 style="margin-top:16px">Every product looks this good <span class="glow">in their room.</span></h2>
+        </div>
+        <p class="lede">Taps, showers, tubs, WCs, basins and vanities. Placed at true size, so the customer falls for something that will actually fit.</p>
+      </div>
+      <div class="g-track">
+        <article class="card text"><span class="big">320+</span><div><h3>Checked products</h3><p style="margin-top:10px">With exact sizes from the brands' drawings, and a brand filter.</p></div></article>
+        <article class="card"><span class="num">01</span><img src="assets/img/splash.webp" alt="Water splashing from a gold tap into a cream basin" loading="lazy" width="900" height="1125"><div class="meta"><h3>Basins and taps</h3><p>SINK BUILDER FITS THEM TOGETHER</p></div></article>
+        <article class="card"><span class="num">02</span><img src="assets/img/rain.webp" alt="A gold rain shower head with glowing water" loading="lazy" width="900" height="1125"><div class="meta"><h3>Showers</h3><p>SHOWER AREA DRAWN TO SIZE</p></div></article>
+        <article class="card"><span class="num">03</span><img src="assets/img/tub.webp" alt="A freestanding bathtub by a window at night" loading="lazy" width="900" height="1125"><div class="meta"><h3>Tubs</h3><p>SEE IF IT FITS BEFORE IT ARRIVES</p></div></article>
+        <article class="card"><span class="num">04</span><img src="assets/img/wc.webp" alt="A wall-hung WC in a blue stone niche" loading="lazy" width="900" height="1125"><div class="meta"><h3>WCs</h3><p>SPACE IN FRONT, CHECKED</p></div></article>
+        <article class="card"><span class="num">05</span><img src="assets/img/brand-bath.webp" alt="A finished bathroom with a wood vanity and arched mirror" loading="lazy" width="1200" height="1200"><div class="meta"><h3>The whole room</h3><p>WALK INSIDE IN 3D</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section class="s" id="why">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="kicker">Why shops use it</p>
+        <h2>The sale you lose is the one <span class="glow">they can't picture.</span></h2>
+      </div>
+      <div class="probs rv">
+        <div class="prob it"><p class="q">"Let me think about it."</p><p class="q-note">They leave, come back, or go next door.</p><hr><h3>They see it in 3D, today.</h3><p class="a">Their own bathroom, with the products they like. People decide when they can see it.</p></div>
+        <div class="prob it"><p class="q">"It doesn't fit."</p><p class="q-note">Found out after fitting. Paid for by you.</p><hr><h3>Real sizes. Real warnings.</h3><p class="a">Every product has its true size, and the mistake checker speaks up before anything is bought.</p></div>
+        <div class="prob it"><p class="q">"Send me a quote."</p><p class="q-note">Measuring and sketching eats your afternoon.</p><hr><h3>A PDF in one click.</h3><p class="a">Plan, 3D views and products with photos, on WhatsApp before they leave the counter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT CHECK -->
+  <section class="s" id="fit" style="padding-top:0">
+    <div class="wrap fit-grid">
+      <div class="fit-copy">
+        <p class="kicker">Try it yourself</p>
+        <h2 style="margin-top:16px">Drag the wall. <span class="glow">Watch it check.</span></h2>
+        <p class="lede" style="margin-top:18px">A small taste of the mistake checker. Make the bathroom shorter or longer and see if the WC still has room in front.</p>
+        <ul>
+          <li>Space in front of the WC and the basin</li>
+          <li>Doors that can't open fully</li>
+          <li>Products that overlap</li>
+          <li>A WC placed far from the soil pipe</li>
+        </ul>
+      </div>
+      <div class="fit-card">
+        <svg id="fitPlan" role="img" aria-label="Top view of a small bathroom with a WC and the free space in front of it"></svg>
+        <div class="fit-ctrl">
+          <label for="fitRange">Bathroom length <output id="fitOut">4' 0"</output></label>
+          <input type="range" id="fitRange" min="42" max="84" step="1" value="48">
+          <div class="verdict bad" id="fitVerdict" role="status" aria-live="polite"><i>!</i><span>Too tight.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="s" id="features" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="kicker">Everything in the box</p>
+        <h2>Built for the counter.<br><span class="outline">Not for engineers.</span></h2>
+      </div>
+      <div class="bento rv">
+        <div class="tile photo it"><img src="assets/img/showroom.webp" alt="A shop owner showing a couple their bathroom in 3D on a laptop" loading="lazy" width="1600" height="900"><div class="in"><h3>Your customer, seeing it for the first time.</h3><p>If you can use WhatsApp, you can use Fitकारी.</p></div></div>
+        <div class="tile coral it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6V2Z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h3>Customer PDF in one click</h3><p>Two pages: plan, two 3D views and products with photos.</p></div>
+        <div class="tile it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>Mistake checker</h3><p>Tight spaces, blocked doors, overlaps, WCs far from the soil pipe.</p></div>
+        <div class="tile gold it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Your prices stay private</h3><p>Never on the customer's screen or in the PDF.</p></div>
+        <div class="tile it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div><h3>3D in minutes</h3><p>Feet and inches in, a room you can walk inside out.</p></div>
+        <div class="tile it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3ZM12 13V7a2 2 0 0 1 4 0"/></svg></div><h3>Sink builder</h3><p>Vanity, basin and tap, fitted together on their own.</p></div>
+        <div class="tile it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01M3 3l18 18"/></svg></div><h3>No internet needed</h3><p>Sign in once, then design offline.</p></div>
+        <div class="tile it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></div><h3>Updates itself</h3><p>New products and features arrive on their own.</p></div>
+        <div class="tile it"><span class="tag">Beta</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div><h3>Plan from photos</h3><p>Build the room from photos of the bathroom.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAKE-HOME PDF: real pages -->
+  <section class="s takehome" style="padding-top:0">
+    <div class="wrap th-grid">
+      <div class="th-copy">
+        <p class="kicker">What the customer takes home</p>
+        <h2>A real PDF. <span class="gold">Not a pamphlet.</span></h2>
+        <p class="lede">Two pages, made in one click: the plan with sizes, two 3D views, and every chosen product with its photo, code and size. Send it on WhatsApp before they reach the car.</p>
+        <ul class="th-list"><li>Plan from above, in feet and inches</li><li>3D views from both sides</li><li>Products with photos and codes</li><li>Your prices are never on it</li></ul>
+      </div>
+      <div class="th-pages" aria-label="The two pages of a sample customer PDF">
+        <img class="pg pg2" src="assets/img/app/pdf-2.webp" alt="PDF page 2: room details and the list of chosen products with photos" width="620" height="877" loading="lazy">
+        <img class="pg pg1" src="assets/img/app/pdf-1.webp" alt="PDF page 1: the bathroom plan from above with sizes, and a 3D view" width="620" height="877" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="s" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="s-head center">
+        <p class="kicker">Simple pricing</p>
+        <h2>Less than <span class="glow">one lost sale.</span></h2>
+        <p class="lede">Every plan includes <span data-v="computers">2</span> computers. Need more? Just ask.</p>
+      </div>
+      <div class="price-grid rv">
+        <div class="plan it">
+          <p class="name">Monthly</p>
+          <p class="amt"><span data-v="monthly">₹999</span><small>/ month</small></p>
+          <p class="sub">Pay month by month. Stop any time.</p>
+          <ul><li>All features</li><li>All products and updates</li><li><span data-v="computers">2</span> computers</li><li>Setup help on WhatsApp</li></ul>
+          <a class="btn btn-ghost" data-link="buy" data-wa-label="WhatsApp to buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy monthly</span></a>
+        </div>
+        <div class="plan best it">
+          <span class="badge">Best value</span>
+          <p class="name">Yearly</p>
+          <p class="amt"><span data-v="yearly">₹9,999</span><small>/ year</small></p>
+          <p class="sub"><b><span data-v="freeMonths">2</span> months free.</b> Works out to <span data-v="yearlyPerMonth">₹833</span> a month.</p>
+          <ul><li>All features</li><li>All products and updates</li><li><span data-v="computers">2</span> computers</li><li>Setup help on WhatsApp</li></ul>
+          <a class="btn" data-link="buy" data-wa-label="WhatsApp to buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy yearly</span></a>
+        </div>
+      </div>
+      <p class="price-note">Pay by UPI, card or net banking. Your username arrives right away. Want to see it first? <a data-link="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">Ask for a free demo at your shop</a>.</p>
+    </div>
+  </section>
+
+  <!-- BRANDS TEASER -->
+  <section class="s" style="padding-top:0">
+    <div class="wrap">
+      <div class="teaser rv" data-pv>
+        <img src="assets/img/brand-bath.webp" alt="" loading="lazy" width="1200" height="1200">
+        <div class="in it">
+          <p class="kicker">For brands and manufacturers</p>
+          <h2>Put your range in every customer's <span class="glow">own bathroom.</span></h2>
+          <p>Fitकारी places your exact WCs, basins and fittings into the room the customer is choosing for, at the counter, at the moment they decide.</p>
+          <div class="btn-row"><a class="btn btn-gold" href="brands.html">See how it works for brands</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="s" id="faq" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="s-head">
+        <p class="kicker">Questions</p>
+        <h2>Asked at <span class="glow">every counter.</span></h2>
+        <p class="lede">Anything else? Message us on <a data-link="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>Does it need internet?</summary><p>Only to sign in the first time, and once every 7 days to check your subscription. Designing works offline.</p></details>
+        <details><summary>Which computer do I need?</summary><p>A Windows 10 or 11 laptop or desktop. Phones and tablets aren't supported yet.</p></details>
+        <details><summary>How many computers can I use?</summary><p><span data-v="computers">2</span> per subscription. More are available on request.</p></details>
+        <details><summary>How do I get it after paying?</summary><p>You get your username right away, plus a download link. Install it, sign in, and start.</p></details>
+        <details><summary>Windows says "Windows protected your PC". Is that OK?</summary><p>Yes, that's normal for new apps. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+        <details><summary>Will my customers see my prices?</summary><p>No. Prices are only for the shop. They never appear on the customer screen or in the PDF.</p></details>
+        <details><summary>Can I try it first?</summary><p>Yes. Ask for a free demo on <a data-link="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>.</p></details>
+        <details><summary>How do I renew?</summary><p>In the app, click <b>Pay &amp; renew</b>. Or use the <a data-link="renew" href="https://bp-licences.bp-licence-server.workers.dev/renew">renew page</a>.</p></details>
+        <details><summary>Are updates free?</summary><p>Yes. New products and features arrive on their own while you're subscribed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="s final" style="padding-top:0">
+    <div class="wrap">
+      <div class="box rv">
+        <img class="bg" src="assets/img/tub.webp" alt="" loading="lazy" width="900" height="1125">
+        <div class="in">
+          <p class="hindi it">Aaj hi shuru karo.</p>
+          <h2 class="it">Close the next sale <span class="glow">in 3D.</span></h2>
+          <div class="btn-row it">
+            <a class="btn" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a>
+            <a class="btn btn-ghost" data-link="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/icon-96.webp" alt="" width="40" height="40"><span class="fk"><span class="f">Fit</span><span class="k">कारी</span></span></a>
+        <p>The 3D bathroom planner for sanitary, tiles and bath fittings shops.</p>
+      </div>
+      <div>
+        <h4>For shops</h4>
+        <ul>
+          <li><a data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a></li>
+          <li><a data-link="renew" href="https://bp-licences.bp-licence-server.workers.dev/renew">Renew (already a customer)</a></li>
+          <li><a data-link="download" href="https://github.com/KovidhAggarwal/bathroom-planner-releases/releases/latest">Download the app</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="brands.html">For brands</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+          <li><a data-link="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms and conditions</a></li>
+          <li><a href="refund.html">Refund and cancellation</a></li>
+          <li><a href="shipping.html">Delivery policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="huge" aria-hidden="true">Fit<span class="k">कारी</span></div>
+    <div class="small"><span>© <span class="yr">2026</span> Fitकारी · <span data-v="bizName">[Business name]</span></span><span>Product images are illustrations. <span data-v="bizAddress">[Address]</span></span></div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn" data-link="buy" href="https://bp-licences.bp-licence-server.workers.dev/buy"><span class="lbl">Buy now</span></a>
+  <a class="btn btn-ghost" data-link="download" href="https://github.com/KovidhAggarwal/bathroom-planner-releases/releases/latest">Download</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/room.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
